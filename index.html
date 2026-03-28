@@ -31,18 +31,18 @@
 <!-- ======= Header ======= -->
  <body>
 <!-- ======= Header ======= -->
+<!-- ======= Header ======= -->
 <header id="header" class="header sticky-top" style="background-color:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.05); font-family: 'Inter', sans-serif;">
-  <div class="container-fluid container-xl" style="display:flex; align-items:center; justify-content:space-between; padding:0.5rem 1rem;">
+  <div class="container-fluid container-xl" id="header-top" style="display:flex; align-items:center; justify-content:space-between; padding:0.5rem 1rem; flex-wrap:wrap;">
 
     <!-- Logo / Brand -->
-    <a href="#hero" style="display:flex; align-items:center; text-decoration:none;">
+    <a href="#hero" style="display:flex; align-items:center; text-decoration:none; margin-bottom:0.5rem;">
       <img src="assets\img\ChatGPT Image Mar 27, 2026, 02_34_42 PM.png" alt="Amatech Logo" style="height:45px; margin-right:0.5rem;">
       <h1 style="margin:0; font-size:1.25rem; font-weight:700; color:#0d6efd;">Amatech Solutions Ltd</h1>
     </a>
 
     <!-- Social + Search -->
-    <div style="display:flex; align-items:center; gap:1rem;">
-
+    <div id="social-search" style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
       <!-- Social Icons -->
       <div style="display:flex; gap:0.5rem;">
         <a href="#" style="color:#3b5998; font-size:1.25rem; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><i class="bi bi-facebook"></i></a>
@@ -58,25 +58,28 @@
         </button>
       </form>
     </div>
+
+    <!-- Hamburger for mobile -->
+    <i id="hamburger" class="bi bi-list" style="font-size:1.5rem; cursor:pointer; display:none;"></i>
   </div>
 
   <!-- Navigation -->
   <div style="background-color:#f8f9fa; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
-    <div style="display:flex; justify-content:center; position:relative;">
-      <nav style="display:flex; align-items:center; position:relative;">
-        <ul style="list-style:none; display:flex; gap:0.5rem; margin:0; padding:0;">
+    <div style="display:flex; justify-content:center; position:relative; flex-wrap:wrap;">
+      <nav id="nav-links" style="display:flex; align-items:center; position:relative; flex-wrap:wrap;">
+        <ul id="nav-ul" style="list-style:none; display:flex; gap:0.5rem; margin:0; padding:0; flex-wrap:wrap;">
           <li><a href="#hero" style="display:block; padding:0.5rem 1rem; border-radius:0.25rem; font-weight:600; color:#000; text-decoration:none; transition:0.3s;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">Home</a></li>
           <li><a href="#about" style="display:block; padding:0.5rem 1rem; border-radius:0.25rem; font-weight:600; color:#000; text-decoration:none; transition:0.3s;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">About</a></li>
           <li><a href="#services" style="display:block; padding:0.5rem 1rem; border-radius:0.25rem; font-weight:600; color:#000; text-decoration:none; transition:0.3s;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">Services</a></li>
           <li><a href="#portfolio" style="display:block; padding:0.5rem 1rem; border-radius:0.25rem; font-weight:600; color:#000; text-decoration:none; transition:0.3s;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">Portfolio</a></li>
           <li><a href="#team" style="display:block; padding:0.5rem 1rem; border-radius:0.25rem; font-weight:600; color:#000; text-decoration:none; transition:0.3s;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">Team</a></li>
-          
+
           <!-- Dropdown -->
           <li style="position:relative;">
-            <a href="#" style="display:flex; align-items:center; padding:0.5rem 1rem; border-radius:0.25rem; font-weight:600; color:#000; text-decoration:none; transition:0.3s;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">
+            <a href="javascript:void(0)" onclick="toggleDropdown()" style="display:flex; align-items:center; padding:0.5rem 1rem; border-radius:0.25rem; font-weight:600; color:#000; text-decoration:none; transition:0.3s;">
               Dropdown <i class="bi bi-chevron-down" style="margin-left:0.25rem;"></i>
             </a>
-            <ul style="display:none; position:absolute; top:100%; left:0; background:#fff; padding:0.5rem 0; box-shadow:0 4px 12px rgba(0,0,0,0.1); border-radius:0.25rem; list-style:none;">
+            <ul id="dropdown" style="display:none; position:absolute; top:100%; left:0; background:#fff; padding:0.5rem 0; box-shadow:0 4px 12px rgba(0,0,0,0.1); border-radius:0.25rem; list-style:none;">
               <li><a href="#" style="display:block; padding:0.35rem 1rem; color:#000; text-decoration:none;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">Dropdown 1</a></li>
               <li style="position:relative;">
                 <a href="#" style="display:flex; justify-content:space-between; align-items:center; padding:0.35rem 1rem; color:#000; text-decoration:none;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">
@@ -92,15 +95,48 @@
               <li><a href="#" style="display:block; padding:0.35rem 1rem; color:#000; text-decoration:none;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">Dropdown 3</a></li>
             </ul>
           </li>
-          
+
           <li><a href="#contact" style="display:block; padding:0.5rem 1rem; border-radius:0.25rem; font-weight:600; color:#000; text-decoration:none; transition:0.3s;" onmouseover="this.style.backgroundColor='#0d6efd'; this.style.color='#fff';" onmouseout="this.style.backgroundColor=''; this.style.color='#000';">Contact</a></li>
         </ul>
-
-        <!-- Mobile nav toggle -->
-        <i class="mobile-nav-toggle d-xl-none bi bi-list fs-3 ms-3" style="cursor:pointer;"></i>
       </nav>
     </div>
   </div>
+
+  <!-- Mobile Nav Script -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav-ul');
+    const dropdownMenu = document.getElementById('dropdown');
+
+    function toggleDropdown(){
+      dropdownMenu.style.display = dropdownMenu.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function checkWidth() {
+      if(window.innerWidth < 992){ // breakpoint
+        hamburger.style.display = 'block';
+        nav.style.display = 'none';
+      } else {
+        hamburger.style.display = 'none';
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'row';
+        dropdownMenu.style.display = 'none';
+      }
+    }
+
+    hamburger.addEventListener('click', () => {
+      if(nav.style.display === 'flex'){
+        nav.style.display = 'none';
+      } else {
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.width = '100%';
+      }
+    });
+
+    window.addEventListener('resize', checkWidth);
+    window.addEventListener('load', checkWidth);
+  </script>
 </header>
 <!-- End Header -->
 
